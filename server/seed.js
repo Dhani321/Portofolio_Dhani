@@ -72,6 +72,22 @@ async function seed() {
   `);
   console.log('✅ Table "profiles" ready');
 
+  // Create visitor stats table
+  await connection.query(`
+    CREATE TABLE IF NOT EXISTS visitor_stats (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      views_count INT DEFAULT 0
+    )
+  `);
+  console.log('✅ Table "visitor_stats" ready');
+
+  // Seed visitor stats if empty
+  const [existingStats] = await connection.query('SELECT id FROM visitor_stats WHERE id = 1');
+  if (existingStats.length === 0) {
+    await connection.query('INSERT INTO visitor_stats (id, views_count) VALUES (1, 0)');
+    console.log('✅ Initialized visitor stats row');
+  }
+
   // Create admin user if not exists
   const email = ADMIN_EMAIL || 'admin@portfolio.com';
   const password = ADMIN_PASSWORD || 'admin123';

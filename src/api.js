@@ -233,3 +233,24 @@ export async function deleteTechStack(id) {
   if (!res.ok) throw new Error(data.error || 'Failed to delete tech stack');
   return data;
 }
+
+// ─── Views (Visitor Stats) ──────────────────────────────────────────
+
+export async function getViews() {
+  const res = await fetch(`${API_URL}/api/views`, {
+    headers: authHeaders(),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Failed to fetch views');
+  return data;
+}
+
+export async function incrementViews() {
+  const res = await fetch(`${API_URL}/api/views`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Failed to increment views');
+  return data;
+}

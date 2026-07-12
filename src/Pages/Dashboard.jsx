@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { logout } from '../api'
+import { logout, getViews } from '../api'
 import Projects from './dashboard/Projects'
 import Certificates from './dashboard/Certificates'
 import Comments from './dashboard/Comments'
 import ProfileSettings from './dashboard/ProfileSettings'
 import TechStacks from './dashboard/TechStacks'
-import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu, User, Boxes } from 'lucide-react'
+import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu, User, Boxes, Eye } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: 'projects', label: 'Projects', icon: FolderGit2 },
@@ -20,6 +20,13 @@ export default function Dashboard() {
   const location = useLocation()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [viewsCount, setViewsCount] = useState(0)
+
+  useEffect(() => {
+    getViews()
+      .then(data => setViewsCount(data.views_count))
+      .catch(err => console.error('Failed to fetch views:', err))
+  }, [])
 
   const handleLogout = () => {
     logout()
@@ -46,6 +53,15 @@ export default function Dashboard() {
       <div className="shrink-0 px-3 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
         <span className="text-indigo-300 text-xs font-medium">Portfolio Manager</span>
+      </div>
+
+      {/* Total Views Card */}
+      <div className="shrink-0 px-4 py-3 rounded-xl bg-white/5 border border-white/8 flex flex-col gap-1">
+        <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">Total views</span>
+        <div className="flex items-center gap-2.5 mt-0.5">
+          <Eye className="w-4 h-4 text-indigo-400" />
+          <span className="text-white text-base font-bold tracking-wide">{viewsCount.toLocaleString()}</span>
+        </div>
       </div>
 
       {/* Nav */}

@@ -10,6 +10,7 @@ import certificateRoutes from './routes/certificates.js';
 import commentRoutes from './routes/comments.js';
 import profileRoutes from './routes/profile.js';
 import techStackRoutes from './routes/tech_stacks.js';
+import viewRoutes from './routes/views.js';
 
 dotenv.config();
 
@@ -37,6 +38,7 @@ app.use('/api/certificates', certificateRoutes);
 app.use('/api/comments', commentRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/tech_stacks', techStackRoutes);
+app.use('/api/views', viewRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
